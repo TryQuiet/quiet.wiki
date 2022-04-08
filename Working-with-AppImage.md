@@ -1,0 +1,3 @@
+```bash
+./*.AppImage --appimage-extract
+```
