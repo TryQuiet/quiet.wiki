@@ -4,7 +4,7 @@ No! We don't believe in forcing users to choose between running their own server
 
 ### Does Quiet use servers at all?
 
-Quiet uses the Tor network. Those are servers in a sense, but they relay encrypted data given the protections established by Tor. Quiet also uses Github to deliver updated versions of Quiet. Other than that, Quiet is fully peer-to-peer.
+Quiet uses the Tor network, specifically its guard nodes and relay nodes. (Those are servers in a sense, though not in the typical sense.) Quiet also uses Github to deliver updated versions of Quiet. Other than that, Quiet is fully peer-to-peer.
 
 ### Does Quiet ever use IP addresses to connect to peers?
 
@@ -57,3 +57,11 @@ Right now, in the simplest, least-secure way possible. Each message includes a t
 ### Can messages be deleted?
 
 Not yet, but in future versions of Quiet users will be able to delete messages and set global retention limits (disappearing messages). This is a tricky feature to implement in a distributed system but we believe deletion is essential to protecting user privacy. 
+
+### Does Quiet work on mobile? 
+
+Not yet, but it will. We have built a proof-of-concept React Native app for Android and iOS and plan to launch mobile apps this year.
+
+### Don’t iOS push notifications require a central server?
+
+For now, unfortunately, yes. We will provide push notifications on iOS for users who want to enable it. But Android users will probably not need to use a push notification server. 
