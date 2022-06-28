@@ -12,7 +12,7 @@ No, only Tor onion addresses.
 
 ### What protocol do peers connect with?
 
-Members of a Quiet community (analogous to a Slack organization or a Discord "server") use libp2p/IPFS to connect to each other, in an insular network for a specific community.
+Members of a Quiet community (analogous to a Slack organization or a Discord "server") use libp2p/IPFS to connect to each other, over Tor, in an insular network for a specific community.
 
 ### Does Quiet ever connect to a global IPFS network?
 
