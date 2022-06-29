@@ -85,18 +85,15 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 * **Quiet is fully forkable.** Slack and Discord both have near-complete power to prevent users from exiting to alternative apps while continuing to communicate with users who stay. Quiet has no such power; disgruntled users could make a fork of Quiet that was interoperable with Quiet. 
 
 ### Signal
-  
+
+* **Signal is mature, audited, and built by leaders in the field.** We love Signal. If you need a solution to secure communication right now, you should definitely choose Signal over Quiet. 
+* **Signal runs on donor-funded, centralized infrastructure.** Images and files are hosted on farms of fast servers, and delivery of messages to offline users is guaranteed while maintaining the privacy of a message's contents. 
 * **Quiet is for teams and communities.** While Signal is analogous to SMS and WhatsApp, Quiet is analogous to Slack or Discord. Quiet lets users join specific communities or teams, each with its own owner and set of channels.
 * **Quiet doesn't use central servers.** Signal uses central servers, while Quiet does not.
 * **Quiet's metadata protection is verifiable.** Most metadata protection in Signal depends on servers maintained by Signal and their infrastructure provider, Amazon, and cannot be independently verified, because server code can be secretly altered at any time. Quiet's metadata protection depends on Tor, which can be independently verified.
 * **Quiet is fully forkable.** Users unhappy with the Signal app can take the code and make their own version (fork). But users who fork Signal's *server* cannot continue communicating with friends still using Signal. Unsatisfied Quiet users, on the other hand, can fork Quiet (or even Tor) without losing access to their friends who use Quiet.    
 * **Quiet doesn't reveal phone numbers. Signal does.** A Signal user who has their device seized and unlocked reveals the identity of their contacts to their attackers, but a Quiet user does not. Users can communicate with Quiet without revealing their phone number or personal information to anyone.
 * **Signal is easier for the US government to shut down, at least temporarily.** One can envision a crisis sufficiently large that the US government would successfully assert the right to either shut down Signal's servers or lean on Amazon to do so voluntarily. This would cause Signal to go down for at least some period of time, at a crucial political moment. In the same circumstances, shutting down Quiet would require a technical attack on Tor, which is more difficult to execute and less likely to succeed.
-
-Signal also has some huge advantages over Quiet:
-
-* **Signal is mature, audited, and built by leaders in the field.** We love Signal. If you need a solution to secure communication right now, you should definitely choose Signal over Quiet. 
-* **Signal runs on donor-funded, centralized infrastructure.** Images and files are hosted on farms of fast servers, and delivery of messages to offline users is guaranteed while maintaining the privacy of a message's contents. 
 
 ### Matrix
 
