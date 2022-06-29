@@ -129,7 +129,7 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 
 * **Cwtch is built by leaders in the field.** If you are looking for a secure communication tool based on Tor for an application where security is critical, you should prefer Cwtch to Quiet. 
 * **Cwtch is also based on Tor.** Cwtch and Quiet have this in common.
-* **Cwtch uses untrusted, ephemeral servers for group chat.** Unlike Quiet, group chat in Cwtch depends on servers, so you need to run your own always-on server or use someone else's server. However, unlike Signal or Matrix, the server is not trusted with metadata, and groups can change their server at will.    
+* **Cwtch requires servers for group chat, though Cwtch servers can be untrusted and ephemeral.** Unlike Quiet, group chat in Cwtch depends on servers, so you need to run your own always-on server or use someone else's server. However, unlike Signal or Matrix, the server is not trusted with metadata, and groups can change their server at will.    
 * **Cwtch is fully forkable.** Like Quiet, a group of unsatisfied Cwtch users could fork it and interoperate with Cwtch servers and Cwtch.
 
 ### Berty
