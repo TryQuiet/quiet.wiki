@@ -1,3 +1,9 @@
+## General Questions
+
+### Is Quiet ready for use in situations where security and privacy are critical?
+
+No, Quiet has not yet been audited, and you should not use it in situations where security or privacy are critical. 
+
 ### Is Quiet “federated”? Do I need to set up a server?
 
 No! We don't believe in forcing users to choose between running their own server and trusting someone else's, so we made Quiet fully peer-to-peer.
@@ -34,9 +40,13 @@ Tor also makes [NAT traversal](https://en.wikipedia.org/wiki/NAT_traversal) and 
 
 No. For now, Quiet depends on Tor. However Tor is very reliable, and Quiet is fairly robust to degradation in the Tor network. See: status.torproject.org
 
+### Could Quiet work without Tor someday?
+
+It would be straightforward to alter Quiet to not depend on Tor, but most Quiet communities (especially small ones) would need [STUN](https://en.wikipedia.org/wiki/STUN) and [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) servers to work correctly. STUN servers are cheap, but TURN servers must relay all data and can be quite costly to run, presenting a significant point of centralization. There would also be a choice of whether to use centralized or decentralized peer discovery. Centralizing peer discovery would be better for privacy, but creates a single point of failure. Decentralized peer discovery would be more robust and accountable but less private, since peers could leak data in unpredictable ways when searching for other peers. Using Tor lets Quiet avoid this dilemma entirely.
+
 ### Isn't Tor slow? Are messages slow to arrive?
 
-We're still collecting data on Quiet's scaling properties, but messaging works well for us, and typically when we see something is a little slow it is not Tor's fault. 
+We're still collecting data on Quiet's scaling properties. But, for small communities at least, messaging in Quiet feels snappy. 
 
 ### Does Quiet have direct messages?
 
@@ -64,4 +74,80 @@ Not yet, but it will. We have built a proof-of-concept React Native app for Andr
 
 ### Don’t iOS push notifications require a central server?
 
-For now, unfortunately, yes. We will provide push notifications on iOS for users who want to enable it. But Android users will probably not need to use a push notification server. 
+For now, unfortunately, yes. We will provide push notifications on iOS for users who want to enable it. But Android users will probably not need to use a push notification server.
+
+## How Quiet compares to other apps
+
+### Slack and Discord
+
+* **Quiet has end-to-end encryption.** Slack and Discord do not use end-to-end encryption, so both companies can undetectably read all of your messages, disclose them to a third party who's trying to hurt you, or lose them in a server breach.
+* **Quiet is free software and accountable to users.** Slack and Discord are vastly less accountable to users, because users and independent experts cannot audit their source code or modify it to suit their needs. 
+* **Quiet is fully forkable.** Slack and Discord both have near-complete power to prevent users from exiting to alternative apps while continuing to communicate with users who stay. Quiet has no such power; disgruntled users could make a fork of Quiet that was interoperable with Quiet. 
+
+### Signal
+  
+* **Quiet is for teams and communities.** While Signal is analogous to SMS and WhatsApp, Quiet is analogous to Slack or Discord. Quiet lets users join specific communities or teams, each with its own owner and set of channels.
+* **Quiet doesn't use central servers.** Signal uses central servers, while Quiet does not.
+* **Quiet's metadata protection is verifiable.** Most metadata protection in Signal depends on servers maintained by Signal and their infrastructure provider, Amazon, and cannot be independently verified, because server code can be secretly altered at any time. Quiet's metadata protection depends on Tor, which can be independently verified.
+* **Quiet is fully forkable.** Users unhappy with the Signal app can take the code and make their own version (fork). But users who fork Signal's *server* cannot continue communicating with friends still using Signal. Unsatisfied Quiet users, on the other hand, can fork Quiet (or even Tor) without losing access to their friends who use Quiet.    
+* **Quiet doesn't reveal phone numbers. Signal does.** A Signal user who has their device seized and unlocked reveals the identity of their contacts to their attackers, but a Quiet user does not. Users can communicate with Quiet without revealing their phone number or personal information to anyone.
+* **Signal is easier for the US government to shut down, at least temporarily.** One can envision a crisis sufficiently large that the US government would successfully assert the right to either shut down Signal's servers or lean on Amazon to do so voluntarily. This would cause Signal to go down for at least some period of time, at a crucial political moment. In the same circumstances, shutting down Quiet would require a technical attack on Tor, which is more difficult to execute and less likely to succeed.
+
+Signal also has some huge advantages over Quiet:
+
+* **Signal is mature, audited, and built by leaders in the field.** We love Signal. If you need a solution to secure communication right now, you should definitely choose Signal over Quiet. 
+* **Signal runs on donor-funded, centralized infrastructure.** Images and files are hosted on farms of fast servers, and delivery of messages to offline users is guaranteed while maintaining the privacy of a message's contents. 
+
+### Matrix
+
+* **Matrix is fully forkable, while also being polished and mature.** Like Quiet, users can fork Matrix and still communicate with all existing Matrix apps and servers. Several such apps exist already. Also, Matrix is vastly more mature than Quiet.   
+* **Quiet does not require maintaining or trusting a server.** Matrix requires users to set up, secure, and maintain their own server, or trust someone else's server. Quiet works out of the box without the work—or the security risk―of maintaining a server.
+* **Quiet protects metadata consistently.** Matrix gives a user the *option* of securing their metadata by only using servers they control. But few users take this option, and in practice most users must leak metadata to a third parties who are not members of their community, just to communicate. Worse, thanks to federation, a Matrix channel with users on many different "home servers" could leak metadata to *many* third parties, i.e. the operators of these home servers. Quiet uses Tor to consistently limit what data leaks to third parties.
+* **Quiet puts the community itself, not the server operator, in control.** In Matrix, important settings like file storage limits and disappearing messages are left to the control of server operators, not users. Quiet will put all of these features under the control of the community owner, or individual members.
+* **Quiet can offer a simpler product.** Federation can be difficult for users to reason about. Quiet will be able to offer very simple user experiences for community creation and account creation, even for users for whom metadata privacy is critical.
+
+### P2P Matrix
+
+* **Quiet is 100% focused on peer-to-peer.** Matrix is building a peer-to-peer version, but making peer-to-peer work well for most Matrix users will be a significant amount of work. Given that all of Matrix's paying users are using the federated version, it seems difficult for Matrix to prioritize the experience of P2P-only users, even once a stable P2P option is officially available. Quiet has the advantage of not needing to maintain any sever or UI/UX code related to federation.
+* **Quiet can offer clear metadata privacy guarantees.** Matrix is not using an established and tested solution for metadata privacy protection, and will have to build its own. This will be difficult and will take a lot of time. In the meantime, P2P users will leak significant and unpredictable amounts of metadata to the Internet at large.
+
+### Session
+ 
+* **Quiet does not require a blockchain or cryptocurrency.** Message delivery in Session relies on a network of servers compensated in Session's own cryptocurrency. Quiet uses Tor, which is offered for free and sustained by a growing community of volunteer-run nodes.
+* **Quiet uses Tor, which is established and battle-tested.** Session protects metadata using its own protocol. While this gives Session flexibility and advantages, Session's protocol lacks the 20+ years of singular focus, institutional experience, scrutiny by academic security researchers, and real-world battle testing that Tor benefits from. This gives Quiet and other Tor-based apps an important advantage over Session.
+* **Session can be better at message delivery to offline users.** Quiet communities rely on community members being online, at continuously overlapping times, to ensure message delivery. This could sometimes mean a delay in receiving an important message. Session's network of cryptocurrency-compensated servers makes message delivery between users who are not online at the same time much more reliable.
+* **Session is also fully forkable.** Unsatisfied users who fork Session would be able to interoperate with Session and use its network of servers.
+
+### Briar 
+
+* **Briar is audited and well-regarded.** If you need a Tor-based messaging app for a situation where security is critical, especially for 1:1 messaging, you should try Briar.
+* **Briar is more like Signal or WhatsApp than Slack or Discord.** While Briar does support group chats, communication is based on 1:1 relationships between users, rather than notions of groups with an owner who invites members. So it feels more like Signal or WhatsApp than Slack or Discord.
+* **Briar is also based on Tor.** Quiet and Briar have this in common.
+* **Briar is also fully forkable.** Like Quiet, Briar is fully forkable. A fork of Briar by unsatisfied users could easily interoperate with Briar.
+* **Briar supports offline mode.** Unlike Quiet, Briar can send messages over the local network or bluetooth in the case of an Internet outage.
+* **Inviting many people to a group is cumbersome in Briar.** In Briar you must create a 1:1 relationship with each user *before* adding them to a group chat. This is easy in Signal and WhatsApp thanks to their use of phone numbers. But in Briar, where adding a user means exchanging a link or QR code, adding everyone individually is cumbersome. Quiet lets you invite a group of people with a single invite code.
+* **Briar requires a special setup to receive messages sent while you were offline.** Briar's solution to asynchronous messaging—delivering messages between users who are not online at the same time—requires each user to set up a "mailbox" running on an always-on device, such as a spare phone. Because Quiet deals with communities of members, Quiet can use other member devices to store and forward messages. If one community member wants to set up an always-on computer, everyone benefits from that without having to think about it. In return for this convenience, Quiet will leak some direct message metadata to other community members. 
+ 
+### Cwtch 
+
+* *Cwtch is built by leaders in the field.** If you are looking for a secure communication tool based on Tor for an application where security is critical, you should prefer Cwtch to Quiet. 
+* **Cwtch is also based on Tor.** Cwtch and Quiet have this in common.
+* **Cwtch uses untrusted, ephemeral servers for group chat.** Unlike Quiet, group chat in Cwtch depends on servers, so you need to run your own always-on server or use someone else's server. However, unlike Signal or Matrix, the server is not trusted with metadata, and groups can change their server at will.    
+* **Cwtch is fully forkable.** Like Quiet, a group of unsatisfied Cwtch users could fork it and interoperate with Cwtch servers and Cwtch.
+
+### Berty
+
+* **Berty works for both 1:1 messaging and group messaging.** Users can create 1:1 chats and send invite links.     
+* **Berty has a similar tech stack.** Like Quiet, Berty uses IPFS and a CRDT.
+* **By default, Berty uses central servers for some things.** Berty uses its own server for peer discovery and relaying data ([TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT)). Quiet avoids this need by using Tor. Berty might still work without some of these services, but functionality will be degraded. Users can also provide their own servers. 
+* **Berty leaks metadata.** For example, Berty users reveal their IP address and location to people they're speaking with, and the graph of which IP addresses are communicating with each other leaks to Berty's own servers or (possibly) every user on the Berty network. 
+* **Berty plans Tor support.** Depending on how far they go with it, this could address the metadata problem.
+* **Berty supports offline mode.** Unlike Quiet, Berty can send messages over the local network or bluetooth in the case of an Internet outage.  
+* **Berty has awesome design and branding.** Quiet is no ugly duckling either, but Berty looks great, and it's great to see peer-to-peer apps with excellent design and branding.
+
+### Cabal
+
+* **Cabal is functionally very similar to Quiet.** It is focused exclusively on team chat, and users are invited with an invite link.
+* **Cabal uses a different but similar stack.** Cabal uses [DAT](https://dat-ecosystem.org/) / [Hypercore](https://hypercore-protocol.org/) where Quiet uses Tor, IPFS, and OrbitDB. Hypercore and IPFS/OrbitDB are functionally similar.
+* **Cabal leaks metadata.** Cabal doesn't use Tor, so users in a Cabal group leak IP addresses to each other, and peer discovery leaks IP addresses, and possibly group membership, to a global network.
+* **Some users will have difficulty connecting without using a central server.** Some peers will be unable to connect without a [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) server. Unless Cabal or Hypercore provides a central server, small groups could have connection problems.
