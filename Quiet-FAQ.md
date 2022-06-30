@@ -58,9 +58,11 @@ No. Quiet uses a [CRDT](https://en.wikipedia.org/wiki/Conflict-free_replicated_d
 
 ### If a CRDT can’t handle strict ordering, how can you order messages?
 
-While a CRDT can’t put changes in a single, strict order it can still put changes in a branching, relative order, like a threaded conversation on Reddit. Users can prove that a reply was sent after the message it replies to, so the app can provide some guarantees about the order of messages. And it can ensure that all users eventually see the same ordering of messages. This avoids a misunderstandings based around seeing different messaging orderings, even though it does not avoid misunderstandings resulting from the ordering being incorrect. There are also things we can do to the extent a CRDT is ambiguous about the correct order of messages. Some examples:
+While a CRDT can’t put changes in a single, strict order it can still put changes in a branching, relative order, like a threaded conversation on Reddit. Users can prove that a reply was sent after the message it replies to, so the app can provide some guarantees about the order of messages. And it can ensure that all users eventually see the same ordering of messages. This avoids a misunderstandings based around seeing different messaging orderings, even though it does not avoid misunderstandings resulting from the ordering being incorrect. There are also things we can do to the extent a CRDT is ambiguous about the correct order of messages. 
 
-1. Use the sender-provided timestamp.
+These are some methods we could use in combination:
+
+1. Use the sender-provided timestamp, within limits.
 2. Ask the community owner.
 3. Trust a majority of members or moderators.
 4. Automatically prompt users to resend undelivered messages from the distant past.
@@ -69,7 +71,7 @@ While a CRDT can’t put changes in a single, strict order it can still put chan
 
 ### How does Quiet order messages right now?
 
-Right now, in the simplest, least-secure way possible: each message includes a timestamp and Quiet trusts that these timestamps are correct. We plan to make this more strict.
+Right now, in the simplest, least-secure way possible: each message includes a timestamp and Quiet trusts that these timestamps are correct. We plan to make this more strict. The challenge will be finding a combination of ordering guarantees that cover most cases and can be clearly communicated to users.
 
 ### Can messages be deleted?
 
