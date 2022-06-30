@@ -56,13 +56,20 @@ Not yet, but it will. Users will be able to send private direct messages to othe
 
 No. Quiet uses a [CRDT](https://en.wikipedia.org/wiki/Conflict-free_replicated_data_type) called [OrbitDB](https://orbitdb.org/). CRDTs and blockchains both exist to reach consensus between nodes in a distributed system. But a CRDT doesn’t require money, proof-of-work, or proof-of-stake, and in return for these advantages a CRDT cannot do everything a blockchain can. Specifically, a CRDT cannot decide definitively who did what *first*. This matters a lot for applications like registering a domain name or sending money, but it does not matter as much for messaging. A CRDT can achieve consensus for data whose order doesn’t strictly matter.
 
-### So a CRDT can’t handle ordering? Then how do you use it to make a messaging app?
+### If a CRDT can’t handle strict ordering, how can you order messages?
 
-While a CRDT can’t put changes in a single, strict order. it can still put changes in a branching, relative order, like a threaded conversation on reddit. Users can prove that a reply was sent after the message it’s a reply to, so the app can provide some guarantees about the order of messages. And it can ensure that all users eventually see the same ordering of messages—which avoids one category of misunderstanding—just not that this ordering is correct. There are also things we can do separately from a CRDT, based on the user’s subjective view of the network or on trusting other users, to improve messaging ordering. 
+While a CRDT can’t put changes in a single, strict order it can still put changes in a branching, relative order, like a threaded conversation on Reddit. Users can prove that a reply was sent after the message it replies to, so the app can provide some guarantees about the order of messages. And it can ensure that all users eventually see the same ordering of messages. This avoids a misunderstandings based around seeing different messaging orderings, even though it does not avoid misunderstandings resulting from the ordering being incorrect. There are also things we can do to the extent a CRDT is ambiguous about the correct order of messages. Some examples:
+
+1. Use the sender-provided timestamp.
+2. Ask the community owner.
+3. Trust a majority of members or moderators.
+4. Automatically prompt users to resend undelivered messages from the distant past.
+5. Warn individual users when ordering is contradictory, e.g. when receiving a future-dated message. 
+6. Use a centralized timestamp server.
 
 ### How does Quiet order messages right now?
 
-Right now, in the simplest, least-secure way possible. Each message includes a timestamp and Quiet trusts that these timestamps are correct. We plan to make this stricter in a number of ways.
+Right now, in the simplest, least-secure way possible: each message includes a timestamp and Quiet trusts that these timestamps are correct. We plan to make this more strict.
 
 ### Can messages be deleted?
 
