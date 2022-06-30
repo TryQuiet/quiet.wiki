@@ -143,23 +143,23 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 
 * **Cwtch is built by leaders in the field.** If you are looking for a secure communication tool based on Tor for an application where security is critical, you should prefer Cwtch to Quiet. 
 * **Cwtch is also based on Tor.** Cwtch and Quiet have this in common.
-* **Cwtch requires servers for group chat, though Cwtch servers can be untrusted and ephemeral.** Unlike Quiet, group chat in Cwtch depends on servers, so you need to run your own always-on server or use someone else's server. However, unlike Signal or Matrix, the server is not trusted with metadata, and groups can change their server at will.    
 * **Cwtch is also fully forkable.** Like Quiet, a group of unsatisfied Cwtch users could fork it and interoperate with Cwtch servers and Cwtch.
-
+* **Quiet does not require servers for group chat.** Unlike Quiet, group chat in Cwtch depends on servers, so you need to run your own always-on server or use someone else's server. However, unlike Signal or Matrix, a Cwtch server is accessed via Tor and not trusted with metadata, and groups can change their server at will.
+* **Quiet plans to support iOS.** At the time of writing, Cwtch says they do not plan to support iOS. Quiet has built a working prototype for iOS and plans to support iOS.
 
 ### Berty
 
-* **Berty works for both 1:1 messaging and group messaging.** Users can create 1:1 chats and send invite links.     
-* **Berty has a similar tech stack.** Like Quiet, Berty uses IPFS and a CRDT.
-* **By default, Berty uses central servers for some things.** Berty uses its own server for peer discovery and relaying data ([TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT)). Quiet avoids this need by using Tor. Berty might still work without some of these services, but functionality will be degraded. Users can also provide their own servers. 
-* **Berty leaks metadata.** For example, Berty users reveal their IP address and location to people they're speaking with, and the graph of which IP addresses are communicating with each other leaks to Berty's own servers or (possibly) every user on the Berty network. 
-* **Berty plans Tor support.** Depending on how far they go with it, this could address the metadata problem.
-* **Berty supports offline mode.** Unlike Quiet, Berty can send messages over the local network or bluetooth in the case of an Internet outage.  
 * **Berty has awesome design and branding.** Quiet is no ugly duckling either, but Berty looks great, and it's great to see peer-to-peer apps with excellent design and branding.
+* **Berty works for both 1:1 messaging and group messaging.** Users can create 1:1 chats and send invite links.     
+* **Berty also uses IPFS and a CRDT.** Like Quiet, Berty uses IPFS and a CRDT.
+* **Berty supports offline mode.** Unlike Quiet, Berty can send messages over the local network or Bluetooth in the case of an Internet outage.
+* **By default, Berty uses central servers sometimes.** Berty uses its own server for peer discovery and relaying data ([TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT)). Quiet avoids this need by using Tor. Berty may still work without these cenrtal servers, but functionality will be degraded. Users can also provide their own servers. 
+* **Berty leaks metadata.** Berty users reveal their IP address and location to people they're speaking with. Metadata about who is communicating with who leaks to Berty's own servers or the Internet at large in the peer discovery process. 
+* **Berty plans Tor support.** Depending on how far they go with it, this could address the metadata problem, but it is unclear what Berty will use Tor for, and whether Tor support will be the default.
 
 ### Cabal
 
-* **Cabal is functionally very similar to Quiet.** It is focused exclusively on team chat, and users are invited with an invite link.
-* **Cabal uses a different but similar stack.** Cabal uses [DAT](https://dat-ecosystem.org/) / [Hypercore](https://hypercore-protocol.org/) where Quiet uses Tor, IPFS, and OrbitDB. Hypercore and IPFS/OrbitDB are functionally similar.
-* **Cabal leaks metadata.** Cabal doesn't use Tor, so users in a Cabal group leak IP addresses to each other, and peer discovery leaks IP addresses, and possibly group membership, to a global network.
-* **Some users will have difficulty connecting without using a central server.** Some peers will be unable to connect without a [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) server. Unless Cabal or Hypercore provides a central server, small groups could have connection problems.
+* **Cabal's user experience is very similar to Quiet.** It is focused exclusively on team chat, and users are invited with an invite link.
+* **Cabal uses a different but analogous tech stack.** Cabal uses [DAT](https://dat-ecosystem.org/) / [Hypercore](https://hypercore-protocol.org/) where Quiet uses Tor, IPFS, and OrbitDB. Hypercore and IPFS/OrbitDB are functionally similar.
+* **Cabal leaks metadata.** Cabal does not use Tor, so users in a Cabal group leak IP addresses to each other, and peer discovery leaks IP addresses, and possibly group membership, to a global network.
+* **Some Cabal users may have difficulty connecting without using a central server.** Some peers will be unable to connect without a [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) server. Unless Cabal or Hypercore provides a central server, small groups could have connection problems. If Cabal does provide a TURN server, that's another place where metadata will leak.
