@@ -79,7 +79,7 @@ Right now, in the simplest, least-secure way possible: each message includes a t
 
 ### Can messages be deleted?
 
-Not yet, but in future versions of Quiet users will be able to delete messages and set global retention limits (disappearing messages). This is a tricky feature to implement in a distributed system but we believe deletion is essential to protecting user privacy. 
+Not yet, but future versions of Quiet will allow deleting messages and configuring global retention limits (disappearing messages.)
 
 ### Does Quiet work on mobile? 
 
