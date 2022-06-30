@@ -111,7 +111,7 @@ Not yet, but it will. We have built a proof-of-concept React Native app for Andr
 
 For now, unfortunately, yes. We will provide push notifications on iOS for users who want to enable it. Android users will probably not need to use a push notification server.
 
-# How Quiet compares to other apps
+# How Quiet compares to similar apps
 
 ### Slack and Discord
 
