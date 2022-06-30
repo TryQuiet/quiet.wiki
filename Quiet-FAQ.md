@@ -24,13 +24,35 @@ Members of a Quiet community (analogous to a Slack organization or a Discord "se
 
 No. Each community creates its own totally isolated IPFS network, with members connecting over Tor.
 
+### Why doesn't Quiet let me join multiple communities?
+
+We just haven't implemented that yet. It will soon!
+
+### Do Quiet users have a single Quiet account?
+
+No. Users create a separate account for each community. Each community uses its own separate peer-to-peer network.
+
+### What is a Quiet account? 
+
+Being a member of a Quiet community requires a set of key pairs and a signed cryptographic certificate from the community owner (this includes the account username).
+
+To connect to the community a Quiet user also needs to be able to connect with some other community members. It needs the onion address of a member device that is online or will be online, or it needs its own onion address to be known to another member who is online or will be online. This is not part of the Quiet account per se, but it is necessary to access a community. Whenever Quiet is online it syncs the latest updates to the list of users, and the community owner's onion address is always available as a last resort, so users should not have to worry about peer onion addresses.  
+
+### How do I backup my Quiet account?
+
+Right now you have to make a secure backup of your Quiet folder.
+
+### How do I regain access to my Quiet account, if I lose my device?
+
+Either by restoring a backup or asking the community owner to invite you (in this case you will have to use a new username.)
+
 ### Why does Quiet use Tor? Do you really need anonymity and censorship resistance?
 
 If not done carefully, decentralized tools can quickly become *less private* than centralized alternatives. Tor is essential to achieving a baseline level of privacy in Quiet because it gives us clear guarantees that make reasoning about the privacy properties of the overall system much easier. 
 
 IP addresses can reveal a lot of information. They could reveal where you live, where you are now, and your approximate movements throughout the day, as well as your institutional affiliation if you are connecting via an academic or company network. In a centralized messaging app, everyone connects through a central server, so this information is only revealed to the server, which can use it responsibly. They might reveal it to advertisers or government, but not to random users. However, in a peer-to-peer network, an IP address could easily be revealed to many or all random users.
 
-A user of a messaging app would not expect to reveal their approximate location, educator, and/or employer to other random users. Nor would they expect to be sued by a copyright troll over an image *posted by someone else.* But a decentralized messaging app that exposes user IP addresses could do both of these things.
+A user of a messaging app would not expect to reveal their approximate location, educational institution, and/or employer to other random users. Nor would they expect to be sued by a copyright troll over an image *posted by someone else.* But a decentralized messaging app that exposes user IP addresses could do both of these things.
 
 Without something like Tor (or a VPN) a decentralized messaging app would be *less private* and *worse* than its centralized competitor, leaking this sensitive IP address information. As everyone who has ever received a warning letter for using Bittorrent knows, this can be quite an unpleasant surprise. Decentralized apps need Tor (or something like it) not for "dark web" style anonymity—they need it to just maintain parity with the built-in privacy of centralized apps like Slack and Discord.
 
@@ -138,13 +160,15 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 * **Briar supports offline mode.** Unlike Quiet, Briar can send messages over the local network or bluetooth in the case of an Internet outage.
 * **Briar's design makes it cumbersome to invite many people to a group.** In Briar you must create a 1:1 relationship with each user *before* adding them to a group chat. This is easy in Signal and WhatsApp thanks to their use of phone numbers. But in Briar, where adding a user means exchanging a link or QR code, adding everyone individually is cumbersome. Quiet lets you invite a group of people with a single invite code.
 * **Briar requires a personal server to receive messages sent while you were offline.** Briar's solution to asynchronous messaging—delivering messages between users who are not online at the same time—requires each user to set up a "mailbox" (a kind of personal server, designed to run on an always-on mobile device, such as a spare phone.) Because Quiet deals with communities of members, Quiet can use other member devices to store messages and pass them along. This eliminates the need for personal servers. In Quiet, if one community member wants to keep a device running Quiet 24/7, they don't have to set up additional software, and everyone benefits from that without having to take additional steps. 
- 
+* **Briar does not have unique usernames.** Briar uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not unique usernames. This contributes to the difficulty of inviting large groups in Briar, as you need to enter a name for each user. Quiet lets new users register a unique username with the community owner.  
+
 ### Cwtch 
 
 * **Cwtch is built by leaders in the field.** If you are looking for a secure communication tool based on Tor for an application where security is critical, you should prefer Cwtch to Quiet. 
 * **Cwtch is also based on Tor.** Cwtch and Quiet have this in common.
 * **Cwtch is also fully forkable.** Like Quiet, a group of unsatisfied Cwtch users could fork it and interoperate with Cwtch servers and Cwtch.
 * **Quiet does not require servers for group chat.** Unlike Quiet, group chat in Cwtch depends on servers, so you need to run your own always-on server or use someone else's server. However, unlike Signal or Matrix, a Cwtch server is accessed via Tor and not trusted with metadata, and groups can change their server at will.
+* **Cwtch does not have unique usernames.** Cwtch uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not unique usernames. Quiet lets new users register a unique username with the community owner.
 * **Quiet plans to support iOS.** At the time of writing, Cwtch says they do not plan to support iOS. Quiet has built a working prototype for iOS and plans to support iOS.
 
 ### Berty
@@ -163,3 +187,11 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 * **Cabal uses a different but analogous tech stack.** Cabal uses [DAT](https://dat-ecosystem.org/) / [Hypercore](https://hypercore-protocol.org/) where Quiet uses Tor, IPFS, and OrbitDB. Hypercore and IPFS/OrbitDB are functionally similar.
 * **Cabal leaks metadata.** Cabal does not use Tor, so users in a Cabal group leak IP addresses to each other, and peer discovery leaks IP addresses, and possibly group membership, to a global network.
 * **Some Cabal users may have difficulty connecting without using a central server.** Some peers will be unable to connect without a [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) server. Unless Cabal or Hypercore provides a central server, small groups could have connection problems. If Cabal does provide a TURN server, that's another place where metadata will leak.
+* **Cabal does not have unique usernames.** Cabal uses self-chosen usernames, not unique usernames. Quiet lets new users register a unique username with the community owner.
+
+### Ricochet Refresh
+
+* **Ricochet inspired Quiet.** The original Ricochet inspired the design of Quiet. We think Ricochet is awesome.
+* **Richochet Refresh is for 1:1 chat only.** At this time Ricochet does not support group chat.
+* **Richochet Refresh also uses Tor.** Like Quiet, Ricochet uses Tor to protect metadata and encrypt messages.
+* **Ricochet Refresh does not have unique usernames.** It uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not unique usernames. Quiet lets new users register a unique username with the community owner.
