@@ -131,7 +131,9 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 
 ### Matrix/Element
 
-* **Matrix is fully forkable, while also being polished and mature.** Like Quiet, users can fork Matrix and still communicate with all existing Matrix apps and servers. Several such apps exist already. Also, Matrix is vastly more mature than Quiet.   
+* **Matrix is fully-forkable.** Like Quiet, users can fork Matrix and still communicate with all existing Matrix apps and servers. Several such apps exist already. 
+* **Matrix is polished, mature, and has a large user base.** Many large teams and organizations use Matrix.
+* **Matrix supports end-to-end encryption of messages.** Like Quiet, Matrix encrypts message data end-to-end, though this can be deactivated (it cannot in Quiet.)   
 * **Quiet does not require maintaining or trusting a server.** Matrix requires users to set up, secure, and maintain their own server, or trust someone else's server. Quiet works out of the box without the work—or the security risk―of maintaining a server.
 * **Quiet protects metadata consistently.** Matrix gives a user the *option* of securing some of their metadata by only using servers they control. But few users take this option, and in practice most users must leak metadata to a third parties who are not members of their community, just to communicate. Worse, thanks to federation, a Matrix channel with users on many different "home servers" could leak metadata to *many* third parties, i.e. the operators of these home servers. Quiet uses Tor to consistently limit what data leaks to third parties.
 * **Quiet puts users, not server operators, in control.** In Matrix, important settings like file storage limits and disappearing messages are left to the control of server operators, not users. Quiet will put all of these features under the control of the community owner, or individual members.
@@ -158,9 +160,10 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 * **Briar is also fully forkable.** Like Quiet, Briar is fully forkable. A fork of Briar by unsatisfied users could easily interoperate with Briar.
 * **Briar is more like Signal or WhatsApp than Slack or Discord.** While Briar does support group chats, communication is based on 1:1 relationships between users, rather than notions of groups with an owner who invites members. So it feels more like Signal or WhatsApp than Slack or Discord.
 * **Briar supports offline mode.** Unlike Quiet, Briar can send messages over the local network or bluetooth in the case of an Internet outage.
-* **Briar's design makes it cumbersome to invite many people to a group.** In Briar you must create a 1:1 relationship with each user *before* adding them to a group chat. This is easy in Signal and WhatsApp thanks to their use of phone numbers. But in Briar, where adding a user means exchanging a link or QR code, adding everyone individually is cumbersome. Quiet lets you invite a group of people with a single invite code.
-* **Briar requires a personal server to receive messages sent while you were offline.** Briar's solution to asynchronous messaging—delivering messages between users who are not online at the same time—requires each user to set up a "mailbox" (a kind of personal server, designed to run on an always-on mobile device, such as a spare phone.) Because Quiet deals with communities of members, Quiet can use other member devices to store messages and pass them along. This eliminates the need for personal servers. In Quiet, if one community member wants to keep a device running Quiet 24/7, they don't have to set up additional software, and everyone benefits from that without having to take additional steps. 
-* **Briar does not have unique usernames.** Briar uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not unique usernames. This contributes to the difficulty of inviting large groups in Briar, as you need to enter a name for each user. Quiet lets new users register a unique username with the community owner.  
+* **Quiet makes inviting group members much easier.** In Briar you must create a 1:1 relationship with each user *before* adding them to a group chat. This is easy in Signal and WhatsApp thanks to their use of phone numbers. But in Briar, where adding a user means exchanging a link or QR code, adding everyone individually is cumbersome. Quiet lets you invite a group of people with a single invite code.
+* **Quiet does not require a personal server to receive messages while offline.** Briar's solution to asynchronous messaging—delivering messages between users who are not online at the same time—requires each user to set up a "mailbox", a kind of personal server designed to be run on an always-on mobile device such as a spare phone. Because Quiet deals exclusively with closed communities of members, Quiet can typically rely on other member devices to store messages and pass them along, minimizing the need for personal servers. Also, in Quiet, if one community member does want to keep a device running Quiet 24/7, there is no need to set up any additional software, and everyone benefits from that without having to take additional steps to configure a "mailbox", as they would in Briar. 
+* **Quiet has usernames.** Briar uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not usernames. This contributes to the difficulty of inviting large groups in Briar, as you need to enter a name for each user. Quiet lets new members register a username with the community owner and all online members.
+* **Quiet has a path to support iOS.** Briar's design requires that Tor be online in the background to receive messages (without a "mailbox") or send notifications, which is currently not possible on iOS. Quiet plans to offer a push notification service so that iOS users can receive messages in a timely, reliable way. For many teams and communities, the absence of iOS support will be a blocker to adopting Briar, since only it takes only one committed iOS user to block adoption.
 
 ### Cwtch 
 
@@ -168,8 +171,8 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 * **Cwtch is also based on Tor.** Cwtch and Quiet have this in common.
 * **Cwtch is also fully forkable.** Like Quiet, a group of unsatisfied Cwtch users could fork it and interoperate with Cwtch servers and Cwtch.
 * **Quiet does not require servers for group chat.** Unlike Quiet, group chat in Cwtch depends on servers, so you need to run your own always-on server or use someone else's server. However, unlike Signal or Matrix, a Cwtch server is accessed via Tor and not trusted with metadata, and groups can change their server at will.
-* **Cwtch does not have unique usernames.** Cwtch uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not unique usernames. Quiet lets new users register a unique username with the community owner.
-* **Quiet plans to support iOS.** At the time of writing, Cwtch says they do not plan to support iOS. Quiet has built a working prototype for iOS and plans to support iOS.
+* **Quiet has usernames.** Cwtch uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not unique usernames. Quiet lets new members register a username with the community owner and all online members.
+* **Quiet plans to support iOS.** At the time of writing, Cwtch says they do not plan to support iOS. Quiet has built a working prototype for iOS and plans to support iOS. For many teams and communities, the absence of iOS support will be a blocker to adopting Cwtch, since only it takes only one committed iOS user to block adoption.
 
 ### Berty
 
@@ -177,21 +180,22 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 * **Berty works for both 1:1 messaging and group messaging.** Users can create 1:1 chats and send invite links.     
 * **Berty also uses IPFS and a CRDT.** Like Quiet, Berty uses IPFS and a CRDT.
 * **Berty supports offline mode.** Unlike Quiet, Berty can send messages over the local network or Bluetooth in the case of an Internet outage.
-* **By default, Berty uses central servers sometimes.** Berty uses its own server for peer discovery and relaying data ([TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT)). Quiet avoids this need by using Tor. Berty may still work without these cenrtal servers, but functionality will be degraded. Users can also provide their own servers. 
-* **Berty leaks metadata.** Berty users reveal their IP address and location to people they're speaking with. Metadata about who is communicating with who leaks to Berty's own servers or the Internet at large in the peer discovery process. 
 * **Berty plans Tor support.** Depending on how far they go with it, this could address the metadata problem, but it is unclear what Berty will use Tor for, and whether Tor support will be the default.
+* **Quiet protects metadata.** Berty users reveal their IP address and location to people they're speaking with. Metadata about who is communicating with who leaks to Berty's own servers or the Internet at large via the peer discovery process. 
+* **Quiet never uses central servers.** By default, Berty uses its own server for peer discovery and relaying data ([TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT)). Quiet avoids this need by using Tor. Berty may still work without these central servers, but functionality will be degraded. Users can also provide their own servers, but few will. 
 
 ### Cabal
 
 * **Cabal's user experience is very similar to Quiet.** It is focused exclusively on team chat, and users are invited with an invite link.
 * **Cabal uses a different but analogous tech stack.** Cabal uses [DAT](https://dat-ecosystem.org/) / [Hypercore](https://hypercore-protocol.org/) where Quiet uses Tor, IPFS, and OrbitDB. Hypercore and IPFS/OrbitDB are functionally similar.
-* **Cabal leaks metadata.** Cabal does not use Tor, so users in a Cabal group leak IP addresses to each other, and peer discovery leaks IP addresses, and possibly group membership, to a global network.
-* **Some Cabal users may have difficulty connecting without using a central server.** Some peers will be unable to connect without a [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) server. Unless Cabal or Hypercore provides a central server, small groups could have connection problems. If Cabal does provide a TURN server, that's another place where metadata will leak.
-* **Cabal does not have unique usernames.** Cabal uses self-chosen usernames, not unique usernames. Quiet lets new users register a unique username with the community owner.
+* **Quiet protects metadata.** Cabal does not use Tor, so users in a Cabal group leak IP addresses to each other, and peer discovery leaks IP addresses, and possibly group membership, to a global network.
+* **Quiet can be reliable without central servers.** In Cabal, peers will be unable to connect without a [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) server. Unless Cabal or Hypercore provides a central server, small groups could have connection problems. If Cabal does provide a TURN server, that's another place where metadata will leak.
+* **Quiet has usernames.** Cabal uses self-chosen usernames, not unique usernames. Quiet lets new members register a username with the community owner and all online members.
 
 ### Ricochet Refresh
 
 * **Ricochet inspired Quiet.** The original Ricochet inspired the design of Quiet. We think Ricochet is awesome.
-* **Richochet Refresh is for 1:1 chat only.** At this time Ricochet does not support group chat.
-* **Richochet Refresh also uses Tor.** Like Quiet, Ricochet uses Tor to protect metadata and encrypt messages.
-* **Ricochet Refresh does not have unique usernames.** It uses [pet names](http://www.skyhunter.com/marcs/petnames/IntroPetNames.html), not unique usernames. Quiet lets new users register a unique username with the community owner.
+ * **Ricochet Refresh also uses Tor to protect metadata.** Like Quiet, Ricochet uses Tor to protect metadata and encrypt messages.
+* **Ricochet Refresh is built by leaders in the field.** Its team overlaps with the Tor team, so they have deep expertise in building secure software and in metadata protection.*
+* **Quiet supports group messaging.** At this time Ricochet Refresh only supports 1:1 messaging.
+* **Quiet will support mobile.** Quiet plans to support Android and iOS, and has working prototypes for both platforms.
