@@ -1,40 +1,4 @@
-To develop a threat model for our decentralized messaging app "Quiet" we conducted ~18 user interviews with people in the following categories:
-
-1. Journalists
-2. Activists or policy experts who communicate frequently with journalists
-3. Security experts whose work includes advising and protecting activists and journalists 
-
-We also reviewed the security properties of existing encrypted messaging apps, including centralized approaches such as Signal and WhatsApp, federated approaches such as Matrix, and decentralized approaches such as Ricochet, Cwtch, and Session. This threat model follows from that work.
-
-(We are grateful to the [Zcash Foundation](https://zfnd.org/) for the grant that supported this research, to Sarah Jamie Lewis for her generous feedback on the original research proposal, and to Benjamin Winston and Taylor Hornby for their generous feedback on this document.)
-
-## What journalists and sources said
-
-Our hypothesis going into the study was that journalists needed a cheaper tool for anonymous tips than SecureDrop, but we found a greater need for secure team chat. 
-
-Indeed, many journalists affirmed that the cost of running SecureDrop was indeed prohibitive. However, in our interviews, both journalists and sources were far more concerned about the security of their *internal* communications (i.e. conversations within their own organization or with close collaborators at other organizations) than with journalist/source communication.
- 
-While many use Signal and/or voice communication for sensitive conversations, most still use insecure channels like Slack and email, and they worried about exposure to a large-scale breach or a targeted attack. Users cited missing features like themed channels as to why Signal was not an option for team chat, and expressed a general wariness as to whether other Slack alternatives were sufficiently usable and reliable. 
-
-## What security experts who advise journalists said
-
-Experts named account compromise via phishing or guessing of insecure passwords as the most common threat, followed by the risk of devices being compromised physically, e.g. by being lost or seized. Malware attacks were mentioned, but noted by multiple experts as being much less common.
-
-Usability, features, high availability, and "software that just works" were experts' top recommendation criteria, above any specific security features. Several experts said something to the effect of, "if software isn't easy to use or interferes with work, users will misuse it or avoid it entirely."
-
-The next highest recommendation criteria was the trustworthiness of the team behind a given piece of software, followed by whether the software was open source. Timed deletion of messages came next, tied with the project's stability, funding, longevity, and capacity to respond to bugs.
-
-## Key takeaways
-
-1. Among the journalists and sources we interviewed, the primary and most motivating concern about communications security was the breach of written internal communications by an adversary or in a public leak accessible to adversaries.
-
-2. The core need was not just encrypted messaging, since most interviewees use Signal, but rather a suitable encrypted replacement for Slack or Discord, which Signal is not because it lacks necessary team chat features such as themed channels.
-
-3. Usability, end-to-end encryption, timed deletion, and resistance to account credential phishing were the most important security requirements, according to the experts we interviewed, and this was consistent with responses from users (sources and journalists). Neither users nor security experts mentioned specific properties of end-to-end encryption like forward or backward secrecy as requirements
-
-## Threat model
-
-Given the above conclusions about the threat models and needs of the users we hope to be able to serve, our goal is to achieve the following set of security invariants for the following usage scenario. (We follow the [invariant-centric threat modeling](https://github.com/defuse/ictm) approach.)
+Given the [key takeaways](#key-takeaways) from our research into the needs of the users we hope to be able to serve, our goal is to achieve the [security invariants below](#security-invariants) for the following usage scenario. We follow the [invariant-centric threat modeling](https://github.com/defuse/ictm) approach, so any security invariant that is not actually met by Quiet, or that is misunderstood by users, will be treated as a bug and either fixed in Quiet or in this document.
 
 ### Usage scenario
 
@@ -110,15 +74,15 @@ NON-MEMBER cannot:
 
 * Do anything DRAGNET cannot do.
 * Do anything OWNER cannot do. 
-* Determine when any MEMBER is online/active, unless the NON-MEMBER was REMOVED.
-* Degrade app functionality for any MEMBER, unless the NON-MEMBER was REMOVED. 
+* Determine when any MEMBER is online/active, unless the NON-MEMBER was REMOVED. (See: [#689](https://github.com/TryQuiet/monorepo/issues/689))
+* Degrade app functionality for any MEMBER, unless the NON-MEMBER was REMOVED. (See: [#690](https://github.com/TryQuiet/monorepo/issues/690))
 
 ## Known weaknesses
 
 A MEMBER who was REMOVED can:
 
-* Degrade app functionality for any MEMBER.
-* Learn when any MEMBER is online/active.  
+* Degrade app functionality for any MEMBER. (See: [#689](https://github.com/TryQuiet/monorepo/issues/689))
+* Learn when any MEMBER is online/active. (See: [#690](https://github.com/TryQuiet/monorepo/issues/690))
 
 MEMBER can:
 
@@ -163,3 +127,41 @@ NETWORK ACTIVE ATTACKER can:
 
 1. Ensuring the consistency and integrity of the conversation transcript (including messaging ordering and timestamps) across users in a distributed system is a hard problem in a non-threaded conversation like a typical group chat, since different users could receive messages at different times, or receive a message second-hand from another user. You might see a message for the first time long after it was sent, and the sender can lie about a timestamp. Most approaches seek to constrain the degree to which a timestamp can be wrong by linking messages to previously sent messages, to create a graph of relative ordering. **We will treat any failure of transcript integrity or inconsistency as a security vulnerability, but because it’s difficult to make strict guarantees that are informative to users, we leave them out of this threat model.** The library we’re using for storing and syncing messages (https://github.com/orbitdb/orbit-db) attempts to achieve transcript consistency and integrity. The one guarantee we can and do make is [eventual consistency](https://arxiv.org/abs/2012.00472), though this term is unlikely to be clear to most users.
 2. Because messages are potentially stored by every member, it will not be possible to delete messages on-demand (e.g. when users click a delete button) for members who are offline, simply because there is no way to communicate to these users that messages should be deleted. This means there will inevitably be UX challenges in ensuring deletion matches user expectations. However, we *can* strictly adhere to the threat model above by making each client automatically report successful deletion to all members, and by telling a user that a message has been deleted only once all other member clients claim to have deleted that message. (Once all clients report deletion we can rely on the explicit assumption, in our Usage Scenario, that deletion did in fact occur.)
+
+## Research informing threat model 
+
+To develop a threat model for our decentralized messaging app "Quiet" we conducted ~18 user interviews with people in the following categories:
+
+1. Journalists
+2. Activists or policy experts who communicate frequently with journalists
+3. Security experts whose work includes advising and protecting activists and journalists 
+
+We also reviewed the security properties of existing encrypted messaging apps, including centralized approaches such as Signal and WhatsApp, federated approaches such as Matrix, and decentralized approaches such as Ricochet, Cwtch, and Session. This threat model follows from that work.
+
+### What journalists and sources said
+
+Our hypothesis going into the study was that journalists needed a cheaper tool for anonymous tips than SecureDrop, but we found a greater need for secure team chat. 
+
+Indeed, many journalists affirmed that the cost of running SecureDrop was indeed prohibitive. However, in our interviews, both journalists and sources were far more concerned about the security of their *internal* communications (i.e. conversations within their own organization or with close collaborators at other organizations) than with journalist/source communication.
+ 
+While many use Signal and/or voice communication for sensitive conversations, most still use insecure channels like Slack and email, and they worried about exposure to a large-scale breach or a targeted attack. Users cited missing features like themed channels as to why Signal was not an option for team chat, and expressed a general wariness as to whether other Slack alternatives were sufficiently usable and reliable. 
+
+### What security experts who advise journalists said
+
+Experts named account compromise via phishing or guessing of insecure passwords as the most common threat, followed by the risk of devices being compromised physically, e.g. by being lost or seized. Malware attacks were mentioned, but noted by multiple experts as being much less common.
+
+Usability, features, high availability, and "software that just works" were experts' top recommendation criteria, above any specific security features. Several experts said something to the effect of, "if software isn't easy to use or interferes with work, users will misuse it or avoid it entirely."
+
+The next highest recommendation criteria was the trustworthiness of the team behind a given piece of software, followed by whether the software was open source. Timed deletion of messages came next, tied with the project's stability, funding, longevity, and capacity to respond to bugs.
+
+### Key takeaways
+
+1. Among the journalists and sources we interviewed, the primary and most motivating concern about communications security was the breach of written internal communications by an adversary or in a public leak accessible to adversaries.
+
+2. The core need was not just encrypted messaging, since most interviewees use Signal, but rather a suitable encrypted replacement for Slack or Discord, which Signal is not because it lacks necessary team chat features such as themed channels.
+
+3. Usability, end-to-end encryption, timed deletion, and resistance to account credential phishing were the most important security requirements, according to the experts we interviewed, and this was consistent with responses from users (sources and journalists). Neither users nor security experts mentioned specific properties of end-to-end encryption like forward or backward secrecy as requirements
+
+### Acknowledgments
+
+We are grateful to the [Zcash Foundation](https://zfnd.org/) for the grant that supported this research, to Sarah Jamie Lewis for her generous feedback on the original research proposal, and to Benjamin Winston and Taylor Hornby for their generous feedback on this document.
