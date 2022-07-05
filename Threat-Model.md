@@ -1,4 +1,4 @@
-Given the [key takeaways](#key-takeaways) from our research into the needs of the users we hope to be able to serve, our goal is to achieve the [security invariants below](#security-invariants) for the following usage scenario. We follow the [invariant-centric threat modeling](https://github.com/defuse/ictm) approach, so any security invariant that is not actually met by Quiet, or that is misunderstood by users, will be treated as a bug and either fixed in Quiet or in this document.
+Given the [key takeaways](#key-takeaways) from our research into the needs of the users we hope to be able to serve, our goal is to achieve the [security invariants below](#security-invariants) for the following usage scenario. We follow the [invariant-centric threat modeling](https://github.com/defuse/ictm) approach, so any security invariant that is not actually met by Quiet, or that is misunderstood by users, will be added as a [security bug](https://github.com/TryQuiet/monorepo/issues?q=is%3Aissue+is%3Aopen+label%3Asecurity) and either fixed in Quiet or in this document.
 
 ### Usage scenario
 
