@@ -111,6 +111,39 @@ Not yet, but it will. We have built a proof-of-concept React Native app for Andr
 
 For now, unfortunately, yes. We will provide push notifications on iOS for users who want to enable it. Android users will probably not need to use a push notification server.
 
+### How does joining a community work in Quiet?
+
+* When the community owner Alice sends Bob an invite code, she’s sending him a Tor onion address that points to an onboarding API she’s running.
+* When Bob pastes it in and chooses his username, Bob sends Alice a certificate signing request to join the community.
+* In response to the request, Alice returns her public key, a signed certificate, and her “real” onion address, which points to the actual closed network. 
+* Bob will use this certificate to prove to other members that his username is in fact “bob”, and that he is authorized to connect to the network.
+* And Bob will use Alice’s “real” onion address to connect to the actual closed network. 
+* Once Bob connects, he syncs all app state. This means not just messages, but also the list of members, their public keys, and their onion addresses, which he can now use to connect to other members. 
+* Meanwhile, Alice has added Bob’s information, including his onion address, to the user list, so all other members will sync that, and will be able to connect to Bob in the future. 
+* At this point, Alice and all other members see a nice message in Quiet that Bob has joined. Onboarding is complete.
+* Alice, Bob, and all of our online community members are happily connected over Tor and able to sync state using OrbitDB, the CRDT we use for syncing.
+
+### How does sending and receiving messages work in Quiet?
+
+When onboarding is complete we have a closed network of users, all of whom are members of some team or community, who know each others’ onion addresses and public keys, who can all connect to each other, each with a signed certificate from the owner with their username and public key.
+
+To sync state between members we use a CRDT called OrbitDB, which is built on a peer-to-peer data protocol called IPFS, which we force to use Tor, and only connect to the onion addresses of other community members in our closed network. CRDT stands for “Conflict-free Replicated Data Type”. CRDTs can merge state changes between a network of nodes with “eventual consistency,” meaning no matter what changes any node makes, they will all eventually have the same state. OrbitDB is fairly unusual among CRDTs in that it includes all the necessary peer-to-peer plumbing to sync changes.
+
+When someone sends a message, OrbitDB:
+1. Adds that message to its local state
+2. Calculates a hash of its new state and
+3. Broadcasts this hash to other members, using a Gossip Protocol that’s part of IPFS.
+
+A Gossip Protocol is sometimes called an Epidemic Protocol, because it spreads data from one peer, to its neighbors, to their neighbors and so on, until everyone receives it. On the receiving side, whenever OrbitDB sees "gossip" of a hash that it has not yet seen, it knows that there is data it has not yet synced. So it uses this hash like a link to retrieve any new data, any data it links to, and so on, until it has synced everything there is to sync. All of this happens quite fast, despite it being a complex process.
+
+### How does sending images and files work in Quiet?
+
+Quiet uses IPFS to send files. IPFS splits files up into blocks and fetches blocks from peers that have them, like BitTorrent. When a user sends a file, IPFS generates a hash of this file, and Quiet adds this hash to a message, like any normal link. When Quiet receives a message with a link to a file in it, Quiet will download the file automatically, or, if the file is over a certain size, let the user initiate the download manually.
+
+Of course, if Quiet does not introduce some limit on the number of messages and especially files, a group's state will grow and grow until it is too big for any user's device.
+
+One great way to limit state is to make messages disappear by default after some number of weeks or months, with the option to save them. So that is what we plan to do. Timed deletion is a feature, not a bug, because it limits harm if a device is seized or compromised!
+
 # How Quiet compares to similar apps
 
 ### Slack and Discord
