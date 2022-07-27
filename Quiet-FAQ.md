@@ -113,15 +113,15 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 
 ### How does joining a community work in Quiet?
 
-* When the community owner Alice sends Bob an invite code, she’s sending him a Tor onion address that points to an onboarding API she’s running.
-* When Bob pastes it in and chooses his username, Bob sends Alice a certificate signing request to join the community.
-* In response to the request, Alice returns her public key, a signed certificate, and her “real” onion address, which points to the actual closed network. 
-* Bob will use this certificate to prove to other members that his username is in fact “bob”, and that he is authorized to connect to the network.
-* And Bob will use Alice’s “real” onion address to connect to the actual closed network. 
-* Once Bob connects, he syncs all app state. This means not just messages, but also the list of members, their public keys, and their onion addresses, which he can now use to connect to other members. 
-* Meanwhile, Alice has added Bob’s information, including his onion address, to the user list, so all other members will sync that, and will be able to connect to Bob in the future. 
-* At this point, Alice and all other members see a nice message in Quiet that Bob has joined. Onboarding is complete.
-* Alice, Bob, and all of our online community members are happily connected over Tor and able to sync state using OrbitDB, the CRDT we use for syncing.
+1. When the community owner Alice sends Bob an invite code, she’s sending him a Tor onion address that points to an onboarding API she’s running.
+2. When Bob pastes it in and chooses his username, Bob sends Alice a certificate signing request to join the community.
+3. In response to the request, Alice returns her public key, a signed certificate, and her “real” onion address, which points to the actual closed network. 
+1. Bob will use this certificate to prove to other members that his username is in fact “bob”, and that he is authorized to connect to the network.
+1. And Bob will use Alice’s “real” onion address to connect to the actual closed network. 
+1. Once Bob connects, he syncs all app state. This means not just messages, but also the list of members, their public keys, and their onion addresses, which he can now use to connect to other members. 
+1. Meanwhile, Alice has added Bob’s information, including his onion address, to the user list, so all other members will sync that, and will be able to connect to Bob in the future. 
+1. At this point, Alice and all other members see a nice message in Quiet that Bob has joined. Onboarding is complete.
+1. Alice, Bob, and all of our online community members are happily connected over Tor and able to sync state using OrbitDB, the CRDT we use for syncing.
 
 ### How does sending and receiving messages work in Quiet?
 
