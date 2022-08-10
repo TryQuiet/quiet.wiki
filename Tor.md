@@ -5,4 +5,3 @@ We don't build tor binaries, we extract them from tor browser. If you want to up
 ```
 https://www.torproject.org/download/
 ```
-
