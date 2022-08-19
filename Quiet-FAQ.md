@@ -123,6 +123,12 @@ For now, unfortunately, yes. We will provide push notifications on iOS for users
 1. At this point, Alice and all other members see a nice message in Quiet that Bob has joined. Onboarding is complete.
 1. Alice, Bob, and all of our online community members are happily connected over Tor and able to sync state using OrbitDB, the CRDT we use for syncing.
 
+### Why is joining a community so slow sometimes?
+
+First of all, in current versions of Quiet the community owner *must* be online for you to join a community, because the invite code is just a Tor onion address that connects to the community owner's device. Future versions of Quiet will be more flexible in this regard, but for now this is how it works.
+
+Second, there's a known issue in Tor where connecting to an onion address is taking much longer than it should. [This bug](https://gitlab.torproject.org/tpo/core/tor/-/issues/40570) is part of the problem. Tor will probably not fix this until after the transition to Tor's Rust implementation [Arti](https://blog.torproject.org/announcing-arti/) is complete, so it could be a while.
+
 ### How does sending and receiving messages work in Quiet?
 
 When onboarding is complete we have a closed network of users, all of whom are members of some team or community, who know each others’ onion addresses and public keys, who can all connect to each other, each with a signed certificate from the owner with their username and public key.
