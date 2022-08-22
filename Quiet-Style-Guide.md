@@ -1,0 +1,1 @@
+At this moment we don't follow any particular style guide so our codebase lacks consistency.
