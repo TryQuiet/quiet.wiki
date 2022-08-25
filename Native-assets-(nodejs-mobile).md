@@ -1,8 +1,5 @@
 # How it works
-Quiet uses `nodejs-mobile` for running `@quiet/backend` in node process on mobile.
-`nodejs-mobile` forks official nodejs, which means all the binaries used by project's dependencies has to be compiled against this fork.
-`nodejs-mobile-react-native` has the ability to compile those native assets on buildtime (they're being stored inside `build/Release` folder within certain package's directory).
-`node-gyp-build`'s responsibility is to search for those assets either within previously mentioned location or package's prebuild assets.
+Quiet uses `nodejs-mobile` for running `@quiet/backend` in node process on mobile. `nodejs-mobile` forks official nodejs, which means all the binaries used by project's dependencies has to be compiled against this fork. `nodejs-mobile-react-native` has the ability to compile those native assets on buildtime (they're being stored inside `build/Release` folder within certain package's directory). `node-gyp-build`'s responsibility is to search for those assets either within previously mentioned location or package's prebuild assets.
 
 ## Android app bundle
 .aab ships assets fitted for certain architecture only. It generates .apks file containing all necessary data prepared for shipping in the form of multiple .apk files.
