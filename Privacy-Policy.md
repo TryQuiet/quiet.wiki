@@ -1,3 +1,5 @@
+**Last updated: November 21, 2022**
+
 We do not have access to the content or metadata of your communications via the Quiet app. We will not modify the Quiet app to enable us or anyone else to access that content or metadata.
 
 We do not collect any information about how Quiet is used or who uses it, with the following exceptions:
