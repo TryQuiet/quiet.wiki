@@ -12,4 +12,6 @@ ipfs -> /Users/apple/Library/Developer/Xcode/DerivedData/ZbayMobile-gmavdngxnwrp
 
 should be changed as follows
 
-`ln -f -s ../go-ipfs/ipfs ipfs`
+```
+ln -f -s ../go-ipfs/ipfs ipfs
+```
