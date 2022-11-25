@@ -1,7 +1,7 @@
 ## Invalid symlinks on iOS simulators
 
 It sometimes happens that launching built application on iOS simulator fails with an error message saying there's invalid symlink in the app bundle.
-The solution is to navigate to the location pointer in error message and to look for any absolute path (starting with `Users/username/Library/...`) - then it needs to be changed to a relative path pointing to a file hosted within simulator's directory (`ln -f -s relative/path/file invalidSymlink`), 
+The solution is to navigate to the location pointer in error message and to look for any absolute path (starting with `Users/username/Library/...`) - then it needs to be changed to a relative path pointing to a file hosted within simulator's directory (`ln -f -s relative/path/file invalidSymlink`)
 
 
 eg.
@@ -15,7 +15,6 @@ should be changed as follows
 ```
 ln -f -s ../go-ipfs/ipfs ipfs
 ```
-
 
 
 **It may be useful to correct symlinks in a build phase**
