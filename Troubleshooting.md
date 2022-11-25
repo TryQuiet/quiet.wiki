@@ -15,3 +15,9 @@ should be changed as follows
 ```
 ln -f -s ../go-ipfs/ipfs ipfs
 ```
+
+It may be useful to correct symlinks in a build phase
+
+```
+cd "$CODESIGNING_FOLDER_PATH/nodejs-project/node_modules/go-ipfs/bin" && ln -f -s "../go-ipfs/ipfs" "ipfs"
+```
