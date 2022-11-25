@@ -6,7 +6,7 @@ The solution is to navigate to the location pointer in error message and to look
 
 eg.
 
-`ipfs -> /Users/apple/Library/Developer/Xcode/DerivedData/ZbayMobile-gmavdngxnwrpuvhfshksfaxzhjun/Build/Products/Debug-iphonesimulator/ZbayMobile.app/nodejs-project/node_modules/go-ipfs/go-ipfs/ipfs`
+```ipfs -> /Users/apple/Library/Developer/Xcode/DerivedData/ZbayMobile-gmavdngxnwrpuvhfshksfaxzhjun/Build/Products/Debug-iphonesimulator/ZbayMobile.app/nodejs-project/node_modules/go-ipfs/go-ipfs/ipfs```
 
 should be changed as follows
 
