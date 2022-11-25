@@ -17,6 +17,7 @@ ln -f -s ../go-ipfs/ipfs ipfs
 ```
 
 
+
 **It may be useful to correct symlinks in a build phase**
 
 ```
