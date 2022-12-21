@@ -35,5 +35,5 @@ with
 ```
 workManager.closeAllWork()
 ```
-in `BackendWorkManager.kt`
-and run this code once.
+in BackendWorkManager.kt
+, and run this code once.
