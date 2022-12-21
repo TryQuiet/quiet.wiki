@@ -22,3 +22,18 @@ ln -f -s ../go-ipfs/ipfs ipfs
 ```
 cd "$CODESIGNING_FOLDER_PATH/nodejs-project/node_modules/go-ipfs/bin" && ln -f -s "../go-ipfs/ipfs" "ipfs"
 ```
+
+## Workers stuck in 'enqueued' state in development builds
+
+Sometimes after force-closing the app too many times, scheduled workers are being stuck in 'enqueued' state which can be seen in App Inspection -> Background Inspector (Android Studio).
+
+The solution is to replace
+```
+workManager.enqueueUniqueWork(...)
+```
+with
+```
+workManager.closeAllWork()
+```
+in `BackendWorkManager.kt`
+and run this code once.
