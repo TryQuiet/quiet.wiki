@@ -6,6 +6,8 @@ gpg --output CI.mobileprovision.gpg --symmetric CI.mobileprovision
 Type in secure passphrase and set it to `$IOS_PROFILE_KEY` in repository's secrets.
 The last step is to replace old .gpg file with the new one under `.github/secrets`
 
+## Exporting deployment Certificate
+
 ## Running without build
 Really handy thing is to run an app without re-building it first.  
 Simply use `command + control + R`, or go `Product -> Perform action -> Run without build`.
