@@ -7,7 +7,8 @@ Type in secure passphrase and set it to `$IOS_PROFILE_KEY` in repository's secre
 The last step is to replace old .gpg file with the new one under `.github/secrets`
 
 ## Exporting deployment Certificate
-Follow the instructions on https://support.magplus.com/hc/en-us/articles/203808748-iOS-Creating-a-Distribution-Certificate-and-p12-File
+Follow the instructions on  
+https://support.magplus.com/hc/en-us/articles/203808748-iOS-Creating-a-Distribution-Certificate-and-p12-File
 
 ## Running without build
 Really handy thing is to run an app without re-building it first.  
