@@ -1,3 +1,22 @@
+## Using notarytool for submission to the App Store Connect (CI case)
+If notarization succeeds, notarytool prints a submission identifier:
+```
+Successfully uploaded file
+  id: 6ca8b1b0-637c-455a-a9ef-80336a343ce1
+```
+
+Save the `id` value to use later when checking the status of your request.
+After you upload your app, the notarization process typically takes less than an hour.
+
+
+To download a log file that contains any errors or warnings that occurred during notarization, use notarytool with the log command.  
+The log command downloads JSON-formatted data and saves it to the specified file.
+```
+xcrun notarytool log 6ca8b1b0-637c-455a-a9ef-80336a343ce1 --team-id CTYKSWN9T4 --apple-id $APPLE_ID --password $APP_SPECIFIC_PASSWORD notarytool_log.json
+```
+
+See https://support.apple.com/en-us/HT204397 to learn how to generate **app specific password**.
+
 ## Updating provisioning profile in GitHub actions
 Get the provisioning profile from App Store Connect, then encrypt it with gpg (do not use public-key cryptography).
 ```
