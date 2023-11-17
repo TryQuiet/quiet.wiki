@@ -46,6 +46,14 @@ Right now you have to make a secure backup of your Quiet folder.
 
 Either by restoring a backup or asking the community owner to invite you (in this case you will have to use a new username.)
 
+### How does username registration work?
+
+When people join a community, Quiet attempts to register their username with the community owner. The community owner's Quiet app, if functioning correctly, will refuse to issue the same username twice. This provides some assurance that usernames are unique, just as they would be in Discord, Telegram, or Instagram. 
+
+(A malicious or compromised community owner can let two people register the same username, but any community member who sees this will issue an unmissable, full-screen warning.)
+
+If the community owner is offline, registration will not happen until they return online, so users can remain in an unregistered state. If two unregistered users request the same username (for example, if two people choose the same username before becoming aware of the other's choice) Quiet will show a "duplicate" badge next to the name.
+
 ### Why does Quiet use Tor? Do you really need anonymity and censorship resistance?
 
 If not done carefully, decentralized tools can quickly become *less private* than centralized alternatives. Tor is essential to achieving a baseline level of privacy in Quiet because it gives us clear guarantees that make reasoning about the privacy properties of the overall system much easier. 
