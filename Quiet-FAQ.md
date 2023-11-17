@@ -1,5 +1,7 @@
 # General Questions
 
+<!-- This is a comment -->
+
 ### Is Quiet ready for use in situations where security and privacy are critical?
 
 No, Quiet has not yet been audited, and you should not use it in situations where security or privacy are critical. 
