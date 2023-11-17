@@ -1,7 +1,5 @@
 # General Questions
 
-<!-- This is a comment -->
-
 ### Is Quiet ready for use in situations where security and privacy are critical?
 
 No, Quiet has not yet been audited, and you should not use it in situations where security or privacy are critical. 
@@ -49,6 +47,8 @@ Right now you have to make a secure backup of your Quiet folder.
 Either by restoring a backup or asking the community owner to invite you (in this case you will have to use a new username.)
 
 ### How does username registration work?
+
+<!-- Note: the above title should be "How does username registration work" and should not change, as this section is linked to in the app. -->
 
 When people join a community, Quiet attempts to register their username with the community owner. The community owner's Quiet app, if functioning correctly, will refuse to issue the same username twice. This provides some assurance that usernames are unique, just as they would be in Discord, Telegram, or Instagram. 
 
