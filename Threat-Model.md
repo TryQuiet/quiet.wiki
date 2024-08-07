@@ -20,6 +20,7 @@ Deletion and removal are not yet possible in alpha releases of Quiet, so the fol
 * MALWARE can access keys or messages on the device of a member VICTIM, but has no other capabilities (such as recovering deleted data from a device.)
 * MALWARE + DRAGNET can do everything MALWARE and DRAGNET can do, but has no other capabilities.
 * NETWORK ACTIVE ATTACKER can both monitor and actively attack the network (for example by blocking access to the network entirely for everyone or certain users, blocking specific pieces of data from reaching their destination, or altering data in transit) but has no other capabilities. This includes attackers who can successfully degrade or disable the Tor network.
+* UPDATE PROVIDER includes the Quiet team and the infrastructure providers used for building and distributing Quiet: Github/Microsoft (all platforms), Amazon (Desktop), Google ("Play Services"-enabled Android), and Apple (iOS).
 
 ### Security invariants
 
@@ -122,6 +123,10 @@ NETWORK ACTIVE ATTACKER can:
 
 * Do anything DRAGNET can do.
 * Degrade app functionality for any user.
+
+UPDATE PROVIDER can:
+
+* Do anything MALWARE can do.
 
 ### Notes
 
