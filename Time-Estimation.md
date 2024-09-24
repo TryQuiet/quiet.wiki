@@ -2,7 +2,7 @@ This document describes our approach to time estimates, and exists to create cla
 
 ## Non-goals
 
-**Trust between engineering and stakeholders** \- One role time estimation plays in agile is to create two-way trust by managing stakeholder expectations, defending the engineering team from unreasonable speed/volume demands, and building trust that an engineering team will follow through on its commitments to other stakeholders. It doesn’t seem like this is necessary in our case, since we’re all pretty close to the problem, and I haven’t been making speed/volume demands.
+**Trust between engineering and stakeholders** \- One role time estimation plays in agile is to create two-way trust by managing stakeholder expectations, defending the engineering team from unreasonable speed/volume demands, and building trust that an engineering team will follow through on its commitments to other stakeholders. It doesn’t seem like this is necessary in our case, since we’re all pretty close to the problem.
 
 **Creating individual pressure to get more done** \- If there’s pressure to complete a certain number of points, that creates incentives that distort the measurement. We can still have the shared goal of being able to complete more complex tasks quickly, and this can help us measure how we’re doing. 
 
