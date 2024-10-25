@@ -1,4 +1,4 @@
-# **Testing Coverage in Quiet**
+# **Test Coverage in Quiet**
 
 Quiet includes partial test coverage. When addressing bugs or developing new features, please ensure the following:
 
