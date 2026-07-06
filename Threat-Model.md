@@ -91,12 +91,12 @@ MEMBER can:
 * Prevent the owner from removing them.
 * Prevent any mesage (or all messages) from being DELETED without the knowledge of other users, e.g. by screenshotting it, or by archiving app data.
 * Provide an inaccurate record of their own messages to other MEMBERS, for example by altering message contents or timestamps. [2]
+* Send messages that appear to be from any other MEMBER. (We plan to resolve this with a Signal-style warning in the case of multiple identical usernames: https://github.com/TryQuiet/quiet/issues/2652)
 
 OWNER can:
 
 * Do anything a MEMBER can do.
 * Add and remove MEMBERS.
-* Send messages that appear to be from any other MEMBER, or cause the sender of any message to appear incorrectly in any way. (Once [#119](https://github.com/TryQuiet/monorepo/issues/119) is complete, OWNER will only be able to impersonate a MEMBER to other MEMBERS who were not online when MEMBER joined *and* have never seen an authentic message from MEMBER.)
 
 DRAGNET can:
 
